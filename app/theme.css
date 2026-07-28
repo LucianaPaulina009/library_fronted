@@ -1,0 +1,145 @@
+/*
+ * Tema de la aplicación
+ *
+ * Este es el único lugar para configurar los tokens visuales del proyecto.
+ * Al iniciar una aplicación nueva, modifica primero el bloque "Paleta base".
+ * Los tokens semánticos de shadcn y Tailwind propagarán esos cambios al resto
+ * de los componentes.
+ */
+
+@theme inline {
+  /* Paleta disponible como utilidades de Tailwind. */
+  --color-app-bg: var(--app-bg);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-neutral: var(--neutral);
+  --color-neutral-muted: var(--neutral-muted);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Colores semánticos de shadcn. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Roles tipográficos cargados con next/font en app/fonts.ts. */
+  --font-heading: var(--app-font-heading);
+  --font-sans: var(--app-font-body);
+  --font-label: var(--app-font-label);
+  --font-mono: var(--app-font-label);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /*
+   * Paleta base.
+   *
+   * Este es el bloque que debes modificar según el diseño de Stitch u otra
+   * fuente visual. Primary es la acción principal; secondary se calcula como
+   * una versión suave de primary; tertiary controla bordes y superficies; y
+   * neutral define la tinta principal y su variante atenuada.
+   */
+  --app-bg: oklch(1 0 0);
+  --app-primary: oklch(0.205 0 0);
+  --app-primary-foreground: oklch(0.985 0 0);
+  --app-secondary: color-mix(in oklch, var(--app-primary) 3%, var(--app-bg));
+  --app-secondary-foreground: var(--app-primary);
+  --app-tertiary: oklch(0.922 0 0);
+  --app-tertiary-foreground: oklch(0.205 0 0);
+  --app-neutral: oklch(0.145 0 0);
+  --app-neutral-muted: oklch(0.556 0 0);
+
+  /* Los colores de estado no dependen de la paleta de marca. */
+  --app-success: oklch(0.723 0.219 142.136);
+  --app-info: oklch(0.685 0.169 237.323);
+  --app-warning: oklch(0.795 0.184 86.047);
+  --app-destructive: oklch(0.577 0.245 27.325);
+  --app-status-foreground: oklch(0.985 0 0);
+
+  /* Tokens semánticos propios de la aplicación. */
+  --tertiary: var(--app-tertiary);
+  --tertiary-foreground: var(--app-tertiary-foreground);
+  --neutral: var(--app-neutral);
+  --neutral-muted: var(--app-neutral-muted);
+  --success: var(--app-success);
+  --success-foreground: var(--app-status-foreground);
+  --info: var(--app-info);
+  --info-foreground: var(--app-status-foreground);
+  --warning: var(--app-warning);
+  --warning-foreground: var(--app-neutral);
+
+  /* Tokens semánticos de shadcn consumidos por sus primitives. */
+  --background: var(--app-bg);
+  --foreground: var(--app-neutral);
+  --card: var(--app-bg);
+  --card-foreground: var(--app-neutral);
+  --popover: var(--app-bg);
+  --popover-foreground: var(--app-neutral);
+  --primary: var(--app-primary);
+  --primary-foreground: var(--app-primary-foreground);
+  --secondary: var(--app-secondary);
+  --secondary-foreground: var(--app-secondary-foreground);
+  --muted: var(--app-secondary);
+  --muted-foreground: var(--app-neutral-muted);
+  --accent: var(--app-secondary);
+  --accent-foreground: var(--app-neutral);
+  --destructive: var(--app-destructive);
+  --border: var(--app-tertiary);
+  --input: var(--app-tertiary);
+  --ring: var(--app-primary);
+  --radius: 0.625rem;
+
+  /* Valores base de chart y sidebar para primitives futuros de shadcn. */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: var(--app-primary-foreground);
+  --sidebar-foreground: var(--app-neutral);
+  --sidebar-primary: var(--app-primary);
+  --sidebar-primary-foreground: var(--app-primary-foreground);
+  --sidebar-accent: var(--app-secondary);
+  --sidebar-accent-foreground: var(--app-neutral);
+  --sidebar-border: var(--app-tertiary);
+  --sidebar-ring: var(--app-primary);
+}
